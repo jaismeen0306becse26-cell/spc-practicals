@@ -1,0 +1,62 @@
+#include <stdio.h>
+
+int main()
+{
+int marks;
+char grade = ' '; // To store the grade character for switch-case
+
+printf("Enter student marks (0-100): ");
+if (scanf("%d", &marks) != 1) {
+printf("Invalid input. Please enter an integer.\n");
+return 1;
+}
+
+// Step 1: Multi-way decision making using an if-else if ladder
+// Correct order: Check out-of-range boundaries first!
+if (marks < 0 || marks > 100)
+{
+printf("Invalid marks entered. Must be between 0 and 100.\n");
+return 0;
+}
+else if (marks >= 75)
+{
+grade = 'A';
+}
+  else if (marks >= 50)
+{
+grade = 'B';
+}
+else if (marks >= 35)
+{
+grade = 'C';
+}
+else
+{
+grade = 'F'; // Marks under 35 result in Grade F (Fail)
+  }
+
+// Display the calculated grade
+printf("Grade Assigned: %c\n", grade);
+
+// Step 2: Switch-case structure to print remarks based on the grade character
+switch(grade)
+{
+case 'A':
+
+printf("Remark: Excellent performance!\n");
+break;
+case 'B':
+printf("Remark: Good job, keep it up.\n");
+break;
+case 'C':
+printf("Remark: Satisfactory. Focus on improvement.\n");
+break;
+case 'F':
+printf("Remark: Fail. Needs hard work.\n");
+break;
+default:
+printf("Remark: No remarks available.\n");
+}
+
+return 0;
+}
